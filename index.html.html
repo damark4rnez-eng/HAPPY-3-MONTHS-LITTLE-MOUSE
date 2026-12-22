@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una sorpresa para ti 🌷</title>
+<style>
+:root{--pink:#ffb8d2;--lilac:#cbbaff;--night:#080d24}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 110%,#34204d 0,#111632 42%,#070b1d 100%);overflow-x:hidden}
+#sky,.stars{position:fixed;inset:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.75;animation:twinkle 2.8s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.55)}}
+.wrap{position:relative;z-index:1;width:min(920px,92%);margin:auto;padding:42px 0 70px;text-align:center}
+h1{font-weight:normal;font-size:clamp(2rem,7vw,4rem);margin:14px 0;color:#ffe0ed;text-shadow:0 0 22px #ff9bc8}
+.subtitle{color:#d8d2ef;font-size:1.05rem;line-height:1.6}
+.panel{max-width:440px;margin:34px auto;padding:26px 22px;border:1px solid #ffffff30;border-radius:24px;background:#ffffff0c;backdrop-filter:blur(8px);box-shadow:0 18px 60px #0005}
+input{font:inherit;color:#fff;background:#ffffff12;border:1px solid #ffffff55;border-radius:12px;padding:13px;width:100%;text-align:center;letter-spacing:.3em;font-size:1.15rem;margin:12px 0}
+button{font:inherit;border:0;border-radius:999px;padding:12px 25px;color:#32152b;background:linear-gradient(110deg,#ffd1e2,#d9c9ff);cursor:pointer;box-shadow:0 6px 24px #d6a8ff33}
+#error{color:#ffb6c8;min-height:1.3em;font-size:.95rem}
+#gift{display:none}
+.flowers{height:260px;position:relative;margin:22px auto 8px;max-width:520px;overflow:hidden}
+.flower{position:absolute;bottom:12px;left:50%;width:5px;height:0;background:linear-gradient(#8ed69d,#477c68);border-radius:8px;transform-origin:bottom;animation:grow 2.2s ease-out forwards}
+.flower:before{content:"";position:absolute;bottom:65%;left:-30px;width:65px;height:65px;background:radial-gradient(circle at center,#ffe9a6 0 9%,#ffb2d0 11% 27%,#e875ad 30% 45%,transparent 48%);border-radius:50%;filter:drop-shadow(0 0 12px #ff9fc9);transform:scale(0);animation:bloom 1.2s 1.8s ease-out forwards}
+.flower:after{content:"";position:absolute;bottom:32%;left:3px;width:30px;height:13px;background:#72b98c;border-radius:100% 0 100% 0;transform:rotate(-25deg)}
+.f1{margin-left:-115px;transform:rotate(-9deg);animation-delay:.2s}.f2{margin-left:-38px;transform:rotate(3deg);animation-delay:.7s}.f3{margin-left:55px;transform:rotate(10deg);animation-delay:.4s}.f4{margin-left:125px;transform:rotate(17deg);animation-delay:1s}
+.f1:before{animation-delay:2s}.f2:before{animation-delay:2.5s}.f3:before{animation-delay:2.2s}.f4:before{animation-delay:2.8s}
+@keyframes grow{to{height:175px}}@keyframes bloom{to{transform:scale(1)}}
+h2{font-weight:normal;color:#ffd5e7;font-size:2rem;margin:18px 0 10px}
+.card{margin:24px auto;padding:24px;border:1px solid #ffffff2a;border-radius:22px;background:#ffffff0c;text-align:left;max-width:760px;line-height:1.8;color:#f4eaf6}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.photo{min-height:170px;border:1px dashed #e7b7d6aa;border-radius:16px;background:linear-gradient(145deg,#33254c,#171d3b);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:#e8cce1;font: .95rem Arial,sans-serif}
+.note{font: .85rem/1.5 Arial,sans-serif;color:#c8c2df;margin-top:12px}
+footer{color:#c7bad9;margin-top:34px;font-size:.9rem}
+@media(max-width:600px){.gallery{grid-template-columns:1fr}.photo{min-height:120px}.flowers{height:225px}.flower{transform-origin:bottom}.card{padding:19px}}
+</style>
+</head>
+<body>
+<div id="sky" class="stars"></div>
+<main class="wrap">
+  <div style="font-size:1.5rem;color:#f9d8ed">✦　✧　✦</div>
+  <h1>Una pequeña sorpresa</h1>
+  <p class="subtitle">Hay algo bonito esperándote detrás de esta noche estrellada.<br>Solo necesitas una pequeña clave. 🌙</p>
+  <section class="panel" id="lock">
+    <div style="font-size:2rem">🔐</div>
+    <p>Introduce nuestro código secreto</p>
+    <input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Código secreto">
+    <button onclick="unlock()">Abrir mi sorpresa</button>
+    <p id="error" aria-live="polite"></p>
+  </section>
+  <section id="gift">
+    <div class="flowers" aria-label="Flores que florecen">
+      <div class="flower f1"></div><div class="flower f2"></div><div class="flower f3"></div><div class="flower f4"></div>
+    </div>
+    <h2>Para mi persona favorita 🌷</h2>
+    <p class="subtitle">Esta noche florece un pequeño jardín solo para ti.</p>
+    <section class="card">
+      <h2 style="text-align:center;font-size:1.7rem">Nuestros momentos</h2>
+      <div class="gallery">
+        <div class="photo">📷<br>Foto de ustedes 1</div>
+        <div class="photo">📷<br>Foto de ustedes 2</div>
+        <div class="photo">📷<br>Foto de ustedes 3</div>
+      </div>
+      <p class="note">Las fotos son espacios de muestra. Para que ella pueda verlas al abrir el enlace, hay que incorporarlas al archivo antes de publicarlo.</p>
+    </section>
+    <section class="card">
+      <h2 style="text-align:center;font-size:1.7rem">Una carta para ti 💌</h2>
+      <p>Mi ratita:</p>
+      <p>Quería regalarte algo diferente, algo que pudieras abrir cuando quisieras y que te recordara lo mucho que te quiero. No hacen falta grandes cosas para hacerme feliz; muchos de mis momentos favoritos tienen que ver contigo.</p>
+      <p>Gracias por cada risa, cada conversación y cada recuerdo que vamos construyendo. Ojalá este pequeño jardín te saque una sonrisa y te recuerde que eres alguien muy especial para mí.</p>
+      <p style="text-align:right;color:#ffd5e7">Con mucho cariño. ❤️</p>
+    </section>
+    <footer>Hecho especialmente para ti, bajo un cielo lleno de estrellas ✨</footer>
+  </section>
+</main>
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<95;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=(.25+Math.random()*.7);sky.appendChild(s)}
+function unlock(){const v=document.getElementById('code').value;if(v==='2109'){document.getElementById('lock').style.display='none';document.getElementById('gift').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}else{document.getElementById('error').textContent='Ese no es el código. Inténtalo otra vez 💗'}}
+document.getElementById('code').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body>
+</html>
